@@ -1,0 +1,180 @@
+{
+  "schema": "mcp/1.0",
+  "id": "org.harshjc.cooking_mcp",
+  "name": "Cooking MCP - All-in-One Cooking & Food Management",
+  "description": "Smart pantry, dynamic recipes, substitutions, meal planner, grocery optimizer, rescue mode, flavor lab.",
+  "version": "0.1.0",
+  "public_url": "https://your-deploy-url.example.com",
+  "auth": {
+    "type": "none"
+  },
+  "tools": [
+    {
+      "id": "pantry_list",
+      "name": "List Pantry Items",
+      "description": "Returns current pantry items for a user.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    {
+      "id": "pantry_add",
+      "name": "Add Pantry Item",
+      "description": "Adds an item to the pantry.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "qty": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "output_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "generate_recipe",
+      "name": "Generate Recipe",
+      "description": "Generate a recipe from the user's pantry and constraints.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "max_time": {
+            "type": "number"
+          },
+          "budget_mode": {
+            "type": "string"
+          },
+          "preferences": {
+            "type": "object"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "substitute_ingredient",
+      "name": "Substitute Ingredient",
+      "description": "Suggests substitutions for a given ingredient.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ingredient": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ingredient"
+        ]
+      },
+      "output_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "planner_weekly",
+      "name": "Weekly Planner",
+      "description": "Create a weekly meal plan that reuses leftovers and perishable items.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "number"
+          },
+          "household_size": {
+            "type": "number"
+          },
+          "budget_mode": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "grocery_optimize",
+      "name": "Grocery Optimizer",
+      "description": "Return optimized shopping suggestions and estimated cost.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "region": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "rescue",
+      "name": "Cooking Rescue Advice",
+      "description": "Provides troubleshooting guidance for a cooking problem mid-recipe.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "dish_name": {
+            "type": "string"
+          },
+          "problem": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "problem"
+        ]
+      },
+      "output_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "flavor_lab",
+      "name": "Flavor Innovation Lab",
+      "description": "Generate novel flavor pairings for base ingredients.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base_ingredients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object"
+      }
+    }
+  ]
+}

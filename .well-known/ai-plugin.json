@@ -1,0 +1,14 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Cooking MCP",
+  "name_for_model": "cooking_mcp",
+  "description_for_human": "Smart pantry and recipe tools for cooking and grocery optimization.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "/openapi.json"
+  },
+  "logo_url": null
+}
